@@ -21,15 +21,15 @@ class Boom(gl.Contract):
     def get_total_checks(self) -> u256:
         return self.total_checks
 
-    @gl.public.write
-    def update_status(self, new_status: str):
-        self.status = new_status
-        self.total_checks += u256(1)
-
     @gl.public.view
     def get_project_info(self) -> str:
         return (
-            "Project: " + self.project_name +
-            " | Status: " + self.status +
-            " | Checks: " + str(self.total_checks)
+            f"Project: {self.project_name}, "
+            f"Status: {self.status}, "
+            f"Checks: {self.total_checks}"
         )
+
+    @gl.public.write
+    def update_status(self, new_status: str) -> None:
+        self.status = new_status
+        self.total_checks = self.total_checks + u256(1)
